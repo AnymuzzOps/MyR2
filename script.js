@@ -46,42 +46,6 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-const animateCounter = (counter) => {
-  const target = Number(counter.dataset.count);
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    counter.textContent = `+${target}`;
-    return;
-  }
-  const duration = 1400;
-  const start = performance.now();
-
-  const update = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    counter.textContent = `+${Math.floor(target * eased)}`;
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    }
-  };
-
-  requestAnimationFrame(update);
-};
-
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.55 }
-);
-
-document.querySelectorAll('.metric-number').forEach((counter) => counterObserver.observe(counter));
-
 const leadForm = document.querySelector('.lead-form');
 const serviceSelect = leadForm.querySelector('#service');
 const planInterest = leadForm.querySelector('#plan-interest');
